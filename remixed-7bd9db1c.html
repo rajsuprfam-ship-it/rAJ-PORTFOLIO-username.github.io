@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raj Sharma | Digital Marketing Maestro</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #00f0ff;
+            --secondary: #7b2cbf;
+            --accent: #ff006e;
+            --dark: #0a0e27;
+            --darker: #050814;
+            --light: #ffffff;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="%2300f0ff" opacity="0.6"/></svg>') 12 12, auto;
+        }
+        
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(125deg, #050814 0%, #0a0e27 50%, #1a1f3a 100%);
+        }
+        
+        .bg-animation::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(123, 44, 191, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 110, 0.08) 0%, transparent 50%);
+            animation: bgShift 20s ease infinite;
+        }
+        
+        @keyframes bgShift {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-10%, 5%) rotate(120deg); }
+            66% { transform: translate(5%, -10%) rotate(240deg); }
+        }
+        
+        /* Floating Particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            animation: float 15s infinite;
+            box-shadow: 0 0 10px var(--primary);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            animation: slideDown 0.5s ease;
+        }
+        
+        @keyframes slideDown {
+            from { transform: translateY(-100%); }
+            to { transform: translateY(0); }
+        }
+        
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 5px var(--primary)); }
+            50% { filter: drop-shadow(0 0 20px var(--primary)); }
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6rem 5% 4rem;
+            perspective: 1000px;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text {
+            animation: fadeInLeft 1s ease;
+        }
+        
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-text h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes textGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 240, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 30px rgba(0, 240, 255, 0.8)); }
+        }
+        
+        .hero-text .subtitle {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 2rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--light);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 240, 255, 0.5);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-3px) scale(1.05);
+        }
+        
+        /* 3D Card */
+        .hero-3d-card {
+            position: relative;
+            transform-style: preserve-3d;
+            animation: float3D 6s ease-in-out infinite;
+        }
+        
+        @keyframes float3D {
+            0%, 100% { transform: translateY(0) rotateY(0deg); }
+            50% { transform: translateY(-20px) rotateY(5deg); }
+        }
+        
+        .card-3d {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(123, 44, 191, 0.1));
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 20px;
+            padding: 3rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            transform: rotateY(10deg);
+        }
+        
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(0, 240, 255, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            transition: all 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--primary);
+        }
+        
+        .stat-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Services Section */
+        .services {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(123, 44, 191, 0.05));
+        }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .services-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05), rgba(123, 44, 191, 0.05));
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px) rotateY(5deg);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0, 240, 255, 0.3);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .service-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .service-card ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .service-card li {
+            padding: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.8);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .service-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+        }
+        
+        /* Projects Section */
+        .projects {
+            padding: 6rem 5%;
+        }
+        
+        .projects-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .project-card {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(123, 44, 191, 0.08));
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 60px rgba(0, 240, 255, 0.4);
+        }
+        
+        .project-image {
+            height: 220px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .project-content {
+            padding: 2rem;
+        }
+        
+        .project-tag {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--primary);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .project-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            color: var(--light);
+            margin-bottom: 1rem;
+        }
+        
+        .project-card p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        
+        .project-stat {
+            flex: 1;
+        }
+        
+        .project-stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .project-stat-label {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Contact Section */
+        .contact {
+            padding: 6rem 5%;
+            background: linear-gradient(180deg, transparent, rgba(0, 240, 255, 0.05));
+        }
+        
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-card {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1), rgba(123, 44, 191, 0.1));
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0, 240, 255, 0.3);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .contact-card a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+        
+        .contact-card a:hover {
+            color: var(--primary);
+        }
+        
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            background: var(--darker);
+            border-top: 1px solid rgba(0, 240, 255, 0.2);
+            text-align: center;
+        }
+        
+        footer p {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .projects-grid,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Scroll Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation"></div>
+    
+    <!-- Particles -->
+    <div id="particles"></div>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">RAJ SHARMA</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>DIGITAL MARKETING MAESTRO</h1>
+                <p class="subtitle">Performance Marketing • AI-Powered Growth • ROI Expert</p>
+                <p>Transforming brands through data-driven strategies, cutting-edge AI tools, and creative excellence. Specializing in real estate digital marketing, e-commerce solutions, and high-performance campaigns.</p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+                </div>
+            </div>
+            <div class="hero-3d-card">
+                <div class="card-3d">
+                    <div class="stat-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">180%</div>
+                            <div class="stat-label">Traffic Growth</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">500+</div>
+                            <div class="stat-label">Leads/Quarter</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">4.5:1</div>
+                            <div class="stat-label">Avg ROAS</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">35%</div>
+                            <div class="stat-label">CPA Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Services Section -->
+    <section class="services fade-in" id="services">
+        <h2 class="section-title">DIGITAL SOLUTIONS I OFFER</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏢</div>
+                <h3>Real Estate Marketing</h3>
+                <ul>
+                    <li>Property listing optimization</li>
+                    <li>Virtual tour integration</li>
+                    <li>Lead generation campaigns</li>
+                    <li>Local SEO domination</li>
+                    <li>Google My Business optimization</li>
+                    <li>Real estate PPC campaigns</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🛒</div>
+                <h3>Shopify E-Commerce</h3>
+                <ul>
+                    <li>Complete store setup & design</li>
+                    <li>Product SEO optimization</li>
+                    <li>Facebook & Instagram shopping</li>
+                    <li>Conversion rate optimization</li>
+                    <li>Email automation flows</li>
+                    <li>Performance marketing campaigns</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🎯</div>
+                <h3>Performance Marketing</h3>
+                <ul>
+                    <li>Google Ads management</li>
+                    <li>Facebook & Instagram Ads</li>
+                    <li>LinkedIn B2B campaigns</li>
+                    <li>Retargeting & remarketing</li>
+                    <li>Landing page optimization</li>
+                    <li>AI-powered audience targeting</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🌐</div>
+                <h3>Website Development</h3>
+                <ul>
+                    <li>WordPress websites</li>
+                    <li>Landing page design</li>
+                    <li>Mobile-responsive development</li>
+                    <li>Speed optimization</li>
+                    <li>SEO-friendly architecture</li>
+                    <li>Custom integrations</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>SEO & Content Strategy</h3>
+                <ul>
+                    <li>Technical SEO audits</li>
+                    <li>Keyword research & strategy</li>
+                    <li>On-page optimization</li>
+                    <li>Content marketing campaigns</li>
+                    <li>Link building strategies</li>
+                    <li>AI-powered content creation</li>
+                </ul>
+            </div>
+            
+            <div class="service-card">
+                <div class="service-icon">🤖</div>
+                <h3>AI Marketing Automation</h3>
+                <ul>
+                    <li>ChatGPT integration</li>
+                    <li>Marketing automation setup</li>
+                    <li>AI content generation</li>
+                    <li>Predictive analytics</li>
+                    <li>Chatbot implementation</li>
+                    <li>Workflow optimization</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Projects Section -->
+    <section class="projects fade-in" id="projects">
+        <div class="projects-container">
+            <h2 class="section-title">FEATURED PROJECTS</h2>
+            <div class="projects-grid">
+                <!-- Real Estate Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">🏗️</div>
+                    <div class="project-content">
+                        <span class="project-tag">Real Estate • Thane</span>
+                        <h3>Lodha Luxuria Thane</h3>
+                        <p>Complete digital marketing campaign for luxury residential project. Implemented SEO, PPC, and social media strategies driving 250+ qualified leads in 3 months.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">250+</div>
+                                <div class="project-stat-label">Leads</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">3.2:1</div>
+                                <div class="project-stat-label">ROAS</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Real Estate Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">🌆</div>
+                    <div class="project-content">
+                        <span class="project-tag">Real Estate • Thane</span>
+                        <h3>Kolte Patil iTowers</h3>
+                        <p>360° digital marketing for commercial property. Virtual tour integration, Google Ads campaigns, and WhatsApp automation resulted in 40% faster sales cycle.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">180%</div>
+                                <div class="project-stat-label">Traffic</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">40%</div>
+                                <div class="project-stat-label">Faster Sales</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Real Estate Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">🏘️</div>
+                    <div class="project-content">
+                        <span class="project-tag">Real Estate • Thane</span>
+                        <h3>Rustomjee Paramount</h3>
+                        <p>Local SEO domination and Facebook lead generation for premium township. Achieved #1 ranking for 15+ keywords and generated 300+ site visits monthly.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">300+</div>
+                                <div class="project-stat-label">Site Visits</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">#1</div>
+                                <div class="project-stat-label">SEO Rank</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shopify Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">👗</div>
+                    <div class="project-content">
+                        <span class="project-tag">Shopify • Fashion</span>
+                        <h3>Trendy Threads Boutique</h3>
+                        <p>Complete Shopify store setup with custom theme, product optimization, and Facebook Shop integration. Scaled from 0 to ₹5L monthly revenue in 6 months.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">₹5L</div>
+                                <div class="project-stat-label">Revenue</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">5.2%</div>
+                                <div class="project-stat-label">Conv Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shopify Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">💎</div>
+                    <div class="project-content">
+                        <span class="project-tag">Shopify • Jewelry</span>
+                        <h3>Sparkle Jewels Online</h3>
+                        <p>E-commerce transformation with automated email flows, Instagram shopping, and influencer marketing. 4x revenue growth with AI-powered product recommendations.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">4X</div>
+                                <div class="project-stat-label">Growth</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">65%</div>
+                                <div class="project-stat-label">Repeat Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Website Project 1 -->
+                <div class="project-card">
+                    <div class="project-image">🏥</div>
+                    <div class="project-content">
+                        <span class="project-tag">Website • Healthcare</span>
+                        <h3>Wellness Clinic Hub</h3>
+                        <p>WordPress website with online booking system, SEO optimization, and Google My Business integration. Ranked #1 for 20+ local healthcare keywords.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">20+</div>
+                                <div class="project-stat-label">Top Rankings</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">150+</div>
+                                <div class="project-stat-label">Appointments</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Website Project 2 -->
+                <div class="project-card">
+                    <div class="project-image">🍕</div>
+                    <div class="project-content">
+                        <span class="project-tag">Website • Restaurant</span>
+                        <h3>Gourmet Delights</h3>
+                        <p>Restaurant website with online ordering, menu management, and delivery integration. Combined with local SEO and Google Ads for 200% order increase.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">200%</div>
+                                <div class="project-stat-label">Orders ↑</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">4.8★</div>
+                                <div class="project-stat-label">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Website Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">🎓</div>
+                    <div class="project-content">
+                        <span class="project-tag">Website • Education</span>
+                        <h3>Edutech Learning Platform</h3>
+                        <p>Educational platform with course management, payment gateway, and student portal. Implemented content marketing strategy generating 1000+ enrollments.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">1000+</div>
+                                <div class="project-stat-label">Students</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">85%</div>
+                                <div class="project-stat-label">Completion</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Shopify Project 3 -->
+                <div class="project-card">
+                    <div class="project-image">🏠</div>
+                    <div class="project-content">
+                        <span class="project-tag">Shopify • Home Decor</span>
+                        <h3>Luxe Living Decor</h3>
+                        <p>Premium home decor Shopify store with AI-powered recommendations, Pinterest integration, and influencer partnerships. Achieved ₹10L monthly in Year 1.</p>
+                        <div class="project-stats">
+                            <div class="project-stat">
+                                <div class="project-stat-value">₹10L</div>
+                                <div class="project-stat-label">Revenue</div>
+                            </div>
+                            <div class="project-stat">
+                                <div class="project-stat-value">6.8%</div>
+                                <div class="project-stat-label">Conv Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="contact fade-in" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">LET'S CREATE SOMETHING AMAZING</h2>
+            <p style="font-size: 1.2rem; color: rgba(255, 255, 255, 0.8); margin-bottom: 2rem;">
+                Ready to transform your digital presence? Let's discuss how I can help your business grow.
+            </p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <a href="mailto:raj.suprfam@gmail.com">raj.suprfam@gmail.com</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Phone</h3>
+                    <a href="tel:+918454095286">+91 8454095286</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🌐</div>
+                    <h3>Website</h3>
+                    <a href="http://www.digimonster.tech" target="_blank">www.digimonster.tech</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Location</h3>
+                    <a href="#">Thane, Maharashtra</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Raj Sharma | Digital Marketing Maestro | All Rights Reserved</p>
+    </footer>
+    
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        createParticles();
+        
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // 3D card tilt effect
+        const card3d = document.querySelector('.card-3d');
+        if (card3d) {
+            card3d.addEventListener('mousemove', (e) => {
+                const rect = card3d.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            
+            card3d.addEventListener('mouseleave', () => {
+                card3d.style.transform = 'rotateX(0) rotateY(10deg)';
+            });
+        }
+    </script>
+</body>
+</html>
